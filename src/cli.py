@@ -1,13 +1,9 @@
 """Typer CLI shell for ToolViewYoutube.
 
-Plan 01-01 (Phase 1): Defines the entry-point surface only. Bodies are stubs
-that print "not implemented" and exit 0. Plan 01-03 wires `create` to the
-real pipeline runner.
-
-CLI shape is fixed by CONTEXT.md decisions D-01..D-04:
-- One subcommand `create <topic>` with the full Phase-1 flag set (D-02)
-- `validate` reserved for Phase 4 (D-03)
-- `quota` shows today's API usage (D-28)
+Plan 01-01 established the entry-point surface; Plan 01-02 wires the bodies:
+- `create` calls `src.pipeline.run_pipeline` (D-01..D-04 exit codes).
+- `quota` calls `src.infra.quota_log.summarize_today` (D-28).
+- `validate` remains stubbed (D-03 — Phase 4).
 """
 
 from typing import Optional
@@ -39,9 +35,19 @@ def create(
     ),
 ) -> None:
     """Generate a sci-fi video from a topic seed."""
-    typer.echo(f"create stub: topic={topic!r} quick={quick} dry_run={dry_run}")
-    # Plan 01-03 wires this to src.pipeline.run_pipeline(...)
-    raise typer.Exit(code=0)
+    from src.pipeline import run_pipeline
+
+    exit_code = run_pipeline(
+        topic=topic,
+        quick=quick,
+        dry_run=dry_run,
+        resume=resume,
+        force=force,
+        from_stage=from_stage,
+        seed=seed,
+        ignore_quota=ignore_quota,
+    )
+    raise typer.Exit(code=exit_code)
 
 
 @app.command()
@@ -53,6 +59,8 @@ def validate(slug: str) -> None:
 
 @app.command()
 def quota() -> None:
-    """Show today's API usage."""
-    typer.echo("quota stub: Plan 02 wires this to infra.quota_log.summarize_today")
+    """Show today's API usage (D-28)."""
+    from src.infra.quota_log import summarize_today
+
+    typer.echo(summarize_today())
     raise typer.Exit(code=0)
