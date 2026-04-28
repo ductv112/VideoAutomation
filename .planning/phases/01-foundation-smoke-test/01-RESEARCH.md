@@ -1491,29 +1491,29 @@ SCRIPT_STAGE = Stage(name="script", depends_on=[],
 
 ---
 
-## Open Questions for the Planner
+## Open Questions (RESOLVED)
 
-These could not be locked down by research alone — the planner needs to decide before tasks are written.
+All 10 open questions surfaced during research were resolved by the planner and adopted into the plans. Each item below records the question and the chosen resolution.
 
-1. **Concrete `_run_state.json` schema** — does CONTEXT.md want it pretty-printed (human-readable) or compact JSON? Minor but affects diff-ability of test fixtures. **Recommendation:** pretty-printed (indent=2), since git/diff matters during dev.
+1. **Concrete `_run_state.json` schema** — does CONTEXT.md want it pretty-printed (human-readable) or compact JSON? Minor but affects diff-ability of test fixtures. **RESOLVED:** pretty-printed (indent=2), since git/diff matters during dev.
 
-2. **Where does the `ScriptWriter` prompt template live and how is it parameterized?** D-37 says variance knobs (opening style) are "passed to the script writer prompt as variable" — Python `.format()` with `{opening_style}` placeholders is the simplest. **Recommendation:** keep `prompts/script_writer.txt` as plain text with Python `.format()` placeholders (`{topic}`, `{opening_style}`, `{scene_count}`, `{word_count_target}`, `{quick_mode}`). No Jinja, no template engine.
+2. **Where does the `ScriptWriter` prompt template live and how is it parameterized?** D-37 says variance knobs (opening style) are "passed to the script writer prompt as variable" — Python `.format()` with `{opening_style}` placeholders is the simplest. **RESOLVED:** keep `prompts/script_writer.txt` as plain text with Python `.format()` placeholders (`{topic}`, `{opening_style}`, `{scene_count}`, `{word_count_target}`, `{quick_mode}`). No Jinja, no template engine.
 
-3. **Should `metadata.py` (Phase 1) write `metadata.json` AFTER render, or in parallel with TTS?** D-12 and the architecture diagram show metadata as a separate stage. CONTEXT.md doesn't sequence it explicitly. **Recommendation:** Sequential after render in Phase 1 (simplest); parallelize in Phase 4. This keeps the stage runner linear in Phase 1.
+3. **Should `metadata.py` (Phase 1) write `metadata.json` AFTER render, or in parallel with TTS?** D-12 and the architecture diagram show metadata as a separate stage. CONTEXT.md doesn't sequence it explicitly. **RESOLVED:** Sequential after render in Phase 1 (simplest); parallelize in Phase 4. This keeps the stage runner linear in Phase 1.
 
-4. **Does `--quick` use a different, smaller script-writer prompt, or the same prompt with different parameter values?** D-37 says "5-scene ~150-word miniature with same structure." **Recommendation:** Same prompt template, parameters change (`{word_count_target}=150`, `{scene_count}=5`, plus a "Brief: produce a miniature ~150-word version preserving 3-act structure" footer added when `quick=True`). One prompt file.
+4. **Does `--quick` use a different, smaller script-writer prompt, or the same prompt with different parameter values?** D-37 says "5-scene ~150-word miniature with same structure." **RESOLVED:** Same prompt template, parameters change (`{word_count_target}=150`, `{scene_count}=5`, plus a "Brief: produce a miniature ~150-word version preserving 3-act structure" footer added when `quick=True`). One prompt file.
 
-5. **Where does the `prompts/title_formulas.json` live and what's the schema?** D-62 says hardcoded library of 7 patterns. **Recommendation:** JSON array of `{pattern: "What Really Happened on {topic}", placeholders: ["topic"]}` — `random.choice` selects one, `.format(**placeholders)` fills it. Allow simple variations (e.g., emoji-free vs. with emoji).
+5. **Where does the `prompts/title_formulas.json` live and what's the schema?** D-62 says hardcoded library of 7 patterns. **RESOLVED:** JSON array of `{pattern: "What Really Happened on {topic}", placeholders: ["topic"]}` — `random.choice` selects one, `.format(**placeholders)` fills it. Allow simple variations (e.g., emoji-free vs. with emoji).
 
-6. **How is `--seed` propagated to API calls?** Gemini supports a `seed` parameter on `GenerateContentConfig`. For determinism, `--seed N` should set `random.seed(N)` AND pass `seed=N` to Gemini's config (where supported). **Recommendation:** propagate to both `random` and `genai.types.GenerateContentConfig(seed=N)`. The `cache_key_llm` recipe in D-16 already includes seed.
+6. **How is `--seed` propagated to API calls?** Gemini supports a `seed` parameter on `GenerateContentConfig`. For determinism, `--seed N` should set `random.seed(N)` AND pass `seed=N` to Gemini's config (where supported). **RESOLVED:** propagate to both `random` and `genai.types.GenerateContentConfig(seed=N)`. The `cache_key_llm` recipe in D-16 already includes seed.
 
-7. **Should the demonetized-words content scan run in `--dry-run` mode?** It doesn't cost money — it's a pure regex. **Recommendation:** Yes, always run. In `--dry-run`, pull the scan against a fixture script (since no real Gemini call is made). This catches blocklist regressions during dev.
+7. **Should the demonetized-words content scan run in `--dry-run` mode?** It doesn't cost money — it's a pure regex. **RESOLVED:** Yes, always run. In `--dry-run`, pull the scan against a fixture script (since no real Gemini call is made). This catches blocklist regressions during dev.
 
-8. **Test isolation: should `tests/.cache/` and `tests/.output/` be hardcoded paths, or pytest-managed `tmp_path`?** **Recommendation:** `tmp_path` always. Never write to repo paths in tests.
+8. **Test isolation: should `tests/.cache/` and `tests/.output/` be hardcoded paths, or pytest-managed `tmp_path`?** **RESOLVED:** `tmp_path` always. Never write to repo paths in tests.
 
-9. **Loguru sink lifecycle in tests** — should each test get its own `setup_logging` call? Or use pytest's `caplog`? **Recommendation:** Loguru integrates poorly with `caplog`. Use a `conftest.py` autouse fixture that calls `logger.remove()` before each test and re-adds a stderr-only sink at WARNING level. Per-video log testing happens via reading the produced file.
+9. **Loguru sink lifecycle in tests** — should each test get its own `setup_logging` call? Or use pytest's `caplog`? **RESOLVED:** Loguru integrates poorly with `caplog`. Use a `conftest.py` autouse fixture that calls `logger.remove()` before each test and re-adds a stderr-only sink at WARNING level. Per-video log testing happens via reading the produced file.
 
-10. **What's the canonical "topic" hash for stage-input invalidation?** The `script` stage has no file inputs but its output depends on `topic + seed + scene_count + opening_style`. **Recommendation:** Compute a synthetic input hash for the script stage as `sha256(topic + seed + scene_count + opening_style + word_count_target)` and store in `_run_state.json["stages"]["script"]["input_hash"]`. Re-run if any of these changes between invocations.
+10. **What's the canonical "topic" hash for stage-input invalidation?** The `script` stage has no file inputs but its output depends on `topic + seed + scene_count + opening_style`. **RESOLVED:** Compute a synthetic input hash for the script stage as `sha256(topic + seed + scene_count + opening_style + word_count_target)` and store in `_run_state.json["stages"]["script"]["input_hash"]`. Re-run if any of these changes between invocations.
 
 ---
 
