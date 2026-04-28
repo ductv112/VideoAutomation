@@ -1,0 +1,58 @@
+# Demonetized-words starter blocklist for Phase 1 (D-38, SCRIPT-05).
+#
+# Sources / rationale:
+#  - YouTube advertiser-friendly content guidelines (graphic violence, body
+#    horror, suicide, sexual content)
+#  - PITFALLS.md #7 (child-distress is an aggressive demon trigger as of 2026)
+#  - Conservative exact-match list — Phase 4 adds context awareness
+#
+# Format: one word/phrase per line, lowercase, comments start with `#`.
+# Multi-word phrases supported (regex uses \b boundaries on outer edges).
+#
+# NOTE: slurs intentionally omitted — region/policy review required.
+# Phase 4 will revisit per channel-specific moderation needs.
+
+# graphic violence
+blood
+gore
+gory
+slaughter
+mutilate
+mutilation
+mutilated
+dismember
+dismembered
+decapitate
+decapitated
+slaughtered
+
+# body horror
+intestine
+intestines
+eyeball
+brain-matter
+melted-skin
+disembowel
+disemboweled
+
+# explicit harm / sexual violence
+rape
+raped
+raping
+molest
+molested
+molester
+
+# suicide / self-harm
+suicide
+suicidal
+kill himself
+kill herself
+kill myself
+hanged himself
+hanged herself
+
+# child distress (2026 demon trigger)
+child screaming
+baby crying
+infant dying
