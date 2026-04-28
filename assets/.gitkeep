@@ -1,0 +1,18 @@
+# Bundled Assets (Plan 01-01 Task 3)
+#
+# placeholder.png
+#   Source: NASA Image and Video Library, PIA17005
+#   URL:    https://images-assets.nasa.gov/image/PIA17005/PIA17005~orig.jpg
+#   Title:  Hubble Frontier Field — Abell 2744 (Pandora's Cluster)
+#   Size:   1920x1080 (smart-cropped 16:9 + LANCZOS resize from 4095x2842)
+#   License: Public domain (NASA Image Use Policy)
+#   Used by: Phase 1 minimal render (D-55) as the lone visual frame
+#
+# fonts/Montserrat-SemiBold.ttf
+#   Source: https://github.com/JulietaUla/Montserrat
+#   Path:   fonts/ttf/Montserrat-SemiBold.ttf @ master
+#   Author: Julieta Ulanovsky
+#   License: SIL Open Font License 1.1 (bundling permitted)
+#   Embedded family/style: Montserrat / SemiBold (verified via
+#     ImageFont.truetype(...).getname())
+#   Used by: FFmpeg subtitles= filter for burn-in (D-59)
