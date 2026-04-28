@@ -1,0 +1,14 @@
+voice: en-US-Neural2-J
+speaking_rate: 0.93
+quick_duration_sec: 60
+target_duration_sec: 1500
+output_dir: ./output
+cache_dir: ./cache
+quota_warn_threshold: 0.80
+scene_min: 100
+scene_max: 150
+whisper_model_quick: tiny.en
+whisper_model_full: base.en
+whisper_compute_type: int8
+log_level_console: INFO
+log_level_file: DEBUG

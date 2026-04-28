@@ -1,0 +1,43 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets — .env.example IS tracked
+.env
+
+# Pipeline output (per-video artifacts, regenerated)
+output/
+
+# Content-addressed API cache (regenerated)
+cache/
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Type checker / linter caches
+.mypy_cache/
+.ruff_cache/
+
+# Loguru rotating logs at repo root, if any
+*.log

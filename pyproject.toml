@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toolviewyoutube"
+version = "0.1.0"
+description = "AI sci-fi space horror video producer for YouTube (CLI)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "ductv", email = "ductv@dft.vn" }]
+keywords = ["youtube", "ai", "video", "sci-fi", "tts", "gemini"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # AI / LLM
+    "google-genai>=1.73,<2",
+    "google-cloud-texttospeech>=2.36,<3",
+    # Audio / Subtitles
+    "faster-whisper>=1.0,<2",
+    "srt>=3.5",
+    # Video / Image (declared for Phase 2/3; not imported in Phase 1)
+    "moviepy>=2.2.1,<3",
+    # NOTE (Rule 3 deviation, Plan 01-01): moviepy 2.2.1 pins pillow<12.0; the
+    # original plan called for Pillow>=12.2 but that creates an unresolvable
+    # conflict. Pillow 11.x covers all Phase-1 needs (Image.open / resize /
+    # save / ImageFont.truetype). Re-evaluate when MoviePy lifts the cap.
+    "Pillow>=11,<12",
+    # HTTP / Resilience
+    "httpx>=0.27,<1",
+    "tenacity>=9.0,<10",
+    # CLI / Config / Infra
+    "typer>=0.25,<1",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.14,<3",
+    "PyYAML>=6.0.2",
+    "python-dotenv>=1.0",
+    "diskcache>=5.6,<6",
+    "loguru>=0.7.3,<1",
+    "python-slugify>=8.0,<9",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+    # NO pytest-cov, pytest-mock, etc. per D-72: "pytest with no extra plugins for Phase 1"
+]
+
+# [project.scripts] intentionally omitted — D-01 mandates `python -m src create`
+# rather than a console_script. Add later if user requests a `tvy` shorthand.
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
