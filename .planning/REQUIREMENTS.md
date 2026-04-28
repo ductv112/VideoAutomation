@@ -148,26 +148,82 @@ Deferred to future release. Tracked but not in current roadmap.
 
 ## Traceability
 
-Updated during roadmap creation.
+Updated during roadmap creation (2026-04-28). Every v1 requirement maps to exactly one phase.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 — FOUND-11 | Phase 0 | Pending |
-| VAR-01 — VAR-05 | Phase 0 / 4 | Pending |
-| SCRIPT-01 — SCRIPT-07 | Phase 1 | Pending |
-| TTS-01 — TTS-06 | Phase 1 / 2 | Pending |
-| VISUAL-01 — VISUAL-07 | Phase 2 | Pending |
-| AUDIO-01 — AUDIO-04 | Phase 2 | Pending |
-| RENDER-01 — RENDER-09 | Phase 3 | Pending |
-| META-01 — META-05 | Phase 4 | Pending |
-| OUT-01 — OUT-02 | Phase 4 | Pending |
-| COST-01 — COMPLY-01 | All phases | Pending |
+| FOUND-01 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Pending |
+| FOUND-04 | Phase 1 | Pending |
+| FOUND-05 | Phase 1 | Pending |
+| FOUND-06 | Phase 1 | Pending |
+| FOUND-07 | Phase 1 | Pending |
+| FOUND-08 | Phase 1 | Pending |
+| FOUND-09 | Phase 1 | Pending |
+| FOUND-10 | Phase 1 | Pending |
+| FOUND-11 | Phase 1 | Pending |
+| VAR-01 | Phase 1 | Pending |
+| VAR-02 | Phase 2 | Pending |
+| VAR-03 | Phase 1 | Pending |
+| VAR-04 | Phase 1 | Pending |
+| VAR-05 | Phase 4 | Pending |
+| SCRIPT-01 | Phase 1 | Pending |
+| SCRIPT-02 | Phase 1 | Pending |
+| SCRIPT-03 | Phase 1 | Pending |
+| SCRIPT-04 | Phase 1 | Pending |
+| SCRIPT-05 | Phase 1 | Pending |
+| SCRIPT-06 | Phase 1 | Pending |
+| SCRIPT-07 | Phase 1 | Pending |
+| TTS-01 | Phase 1 | Pending |
+| TTS-02 | Phase 1 | Pending |
+| TTS-03 | Phase 1 | Pending |
+| TTS-04 | Phase 1 | Pending |
+| TTS-05 | Phase 1 | Pending |
+| TTS-06 | Phase 1 | Pending |
+| VISUAL-01 | Phase 2 | Pending |
+| VISUAL-02 | Phase 2 | Pending |
+| VISUAL-03 | Phase 2 | Pending |
+| VISUAL-04 | Phase 2 | Pending |
+| VISUAL-05 | Phase 2 | Pending |
+| VISUAL-06 | Phase 2 | Pending |
+| VISUAL-07 | Phase 2 | Pending |
+| AUDIO-01 | Phase 2 | Pending |
+| AUDIO-02 | Phase 2 | Pending |
+| AUDIO-03 | Phase 2 | Pending |
+| AUDIO-04 | Phase 2 | Pending |
+| RENDER-01 | Phase 3 | Pending |
+| RENDER-02 | Phase 3 | Pending |
+| RENDER-03 | Phase 3 | Pending |
+| RENDER-04 | Phase 3 | Pending |
+| RENDER-05 | Phase 3 | Pending |
+| RENDER-06 | Phase 3 | Pending |
+| RENDER-07 | Phase 3 | Pending |
+| RENDER-08 | Phase 3 | Pending |
+| RENDER-09 | Phase 3 | Pending |
+| META-01 | Phase 4 | Pending |
+| META-02 | Phase 4 | Pending |
+| META-03 | Phase 4 | Pending |
+| META-04 | Phase 4 | Pending |
+| META-05 | Phase 4 | Pending |
+| OUT-01 | Phase 4 | Pending |
+| OUT-02 | Phase 4 | Pending |
+| COST-01 | Phase 4 | Pending |
+| COST-02 | Phase 1 | Pending |
+| COMPLY-01 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 47 total
-- Mapped to phases: 47
-- Unmapped: 0 ✓ (will be re-validated by roadmapper)
+- v1 requirements: 59 total (corrected from earlier "47" doc-level summary; the enumerated REQ-IDs total 59)
+- Mapped to phases: 59
+- Unmapped: 0 ✓
+- Duplicates: 0 ✓
+
+**Per-phase counts:**
+- Phase 1 (Foundation + Smoke Test): 28 requirements
+- Phase 2 (Visual Pipeline + Audio Mix): 12 requirements
+- Phase 3 (Production Render): 9 requirements
+- Phase 4 (Polish + Resilience): 10 requirements
 
 ---
 *Requirements defined: 2026-04-28*
-*Last updated: 2026-04-28 after initial definition*
+*Last updated: 2026-04-28 — traceability filled in by roadmapper, coverage validated*
