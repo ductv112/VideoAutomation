@@ -1,0 +1,18 @@
+You are writing a YouTube video title for a dark sci-fi space horror channel.
+
+TITLE SEED: {title_seed}
+FORMULA PATTERN: {formula_pattern}
+
+INSTRUCTIONS:
+- Fill the formula pattern using the title seed and any minimal contextual phrasing needed for natural English.
+- Output ONLY the resulting title as plain text. No JSON, no quotes, no code fences, no commentary.
+- Title MUST be between 50 and 65 characters total (inclusive).
+- Capitalize as a proper YouTube title (Title Case for major words, lowercase articles/prepositions).
+- Do not add subtitle dashes, colons, or " | Channel Name" tails.
+
+EXAMPLE:
+  Pattern: "What Really Happened on {{topic}}"
+  Seed:    "abandoned mining station Europa"
+  Output:  What Really Happened on Europa's Abandoned Mining Station
+
+Now produce the title for the inputs above.

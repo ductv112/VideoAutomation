@@ -1,0 +1,35 @@
+You are a scene planner for a sci-fi space horror video. Break the script below into exactly {scene_count_target} scenes for visual production.
+
+SCRIPT TEXT:
+{full_script_text}
+
+QUICK MODE: {quick_mode}
+
+OUTPUT FORMAT (STRICT):
+Output ONLY a JSON object matching this exact schema. Do not include code fences, prose, or commentary.
+
+{{
+  "scenes": [
+    {{
+      "idx": 0,
+      "text": "<the narration prose for this scene — usually one beat from the script, may be slightly trimmed for pacing>",
+      "image_prompt": "<short, visually descriptive sentence suitable for a generative image model>",
+      "mood": "<1-3 words; e.g. 'oppressive', 'cold dread', 'uneasy quiet'>",
+      "duration_sec_estimate": 0.0,
+      "source_hint": "nasa"
+    }}
+  ]
+}}
+
+RULES (HARD):
+- Scene count MUST equal {scene_count_target}. idx is 0-indexed and contiguous (0, 1, 2, ...).
+- Each scene's `text` is a contiguous slice of the script's narration. Do not invent content not in the script.
+- `image_prompt` is a short visual sentence — not a list, not a description of plot.
+- `mood` is 1-3 words.
+- `duration_sec_estimate = word_count(text) / 140 * 60` (rounded to 1 decimal). 140 wpm is the canonical narration rate.
+- `source_hint` MUST be exactly one of:
+  * "nasa" — space, cosmic, celestial scenes (planets, stars, nebulae, gas giants, lunar surface). Majority of scenes for space-horror content.
+  * "pexels" — generic B-roll, Earth-bound textures, abstract footage, transitions, time-lapse skies.
+  * "imagen" — specific custom scenes that NASA/Pexels can't realistically supply (humans in pressure suits, alien artifacts, interior of a derelict station, alien creatures). Minority.
+
+Distribute source_hints sensibly: most space-exterior scenes -> "nasa"; transitions / Earth references -> "pexels"; everything character-specific or alien -> "imagen".

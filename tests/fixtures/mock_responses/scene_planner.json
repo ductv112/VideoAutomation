@@ -1,0 +1,44 @@
+{
+  "scenes": [
+    {
+      "idx": 0,
+      "text": "I powered up the station's main array and the silence pressed in on every panel. Forty crew, thirty-seven now unaccounted for, and only the hum of failing reactors to greet me. The ice sheet outside groaned like an old throat clearing in the dark.",
+      "image_prompt": "exterior wide shot of an ice-bound mining rig on Europa under faint Jupiter-light",
+      "mood": "oppressive quiet",
+      "duration_sec_estimate": 19.3,
+      "source_hint": "nasa"
+    },
+    {
+      "idx": 1,
+      "text": "The logs ended six days ago, mid-sentence. The last entry simply read, somebody is wearing my face. I told myself it was a transcription error and locked the airlock behind me.",
+      "image_prompt": "interior corridor of a derelict station with flickering emergency lights",
+      "mood": "cold dread",
+      "duration_sec_estimate": 13.7,
+      "source_hint": "imagen"
+    },
+    {
+      "idx": 2,
+      "text": "Down in the drill core, the ice walls were threaded with channels too smooth to be natural. The crew had been mapping a void beneath the crust. Their notes called it a pocket. The newer notes called it a watcher.",
+      "image_prompt": "narrow ice tunnel with smooth carved channels lit by a single lamp",
+      "mood": "wrong geometry",
+      "duration_sec_estimate": 17.6,
+      "source_hint": "nasa"
+    },
+    {
+      "idx": 3,
+      "text": "I found the first of them in the hydroponics bay. The body was untouched and the eyes were closed, but every plant in the room had grown toward the corpse as though it were a sun.",
+      "image_prompt": "greenhouse interior where leaves and stems lean toward a sleeping figure",
+      "mood": "uneasy quiet",
+      "duration_sec_estimate": 14.9,
+      "source_hint": "imagen"
+    },
+    {
+      "idx": 4,
+      "text": "The intercom started speaking in my own voice an hour later. It told me which corridors to avoid, which doors to open, and which of the crew were still safe to trust. It was always one step ahead of me, and it was never wrong.",
+      "image_prompt": "close shot of a station intercom console with audio waveform on screen",
+      "mood": "creeping awareness",
+      "duration_sec_estimate": 19.7,
+      "source_hint": "pexels"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {"id": "what_happened", "pattern": "What Really Happened on {topic}"},
+  {"id": "they_found", "pattern": "They Found Something Inside {topic}"},
+  {"id": "should_not_exist", "pattern": "{topic} Should Not Exist"},
+  {"id": "no_one_returned", "pattern": "No One Returned From {topic}"},
+  {"id": "lost_signal", "pattern": "The Lost Signal from {topic}"},
+  {"id": "buried_truth", "pattern": "The Buried Truth of {topic}"},
+  {"id": "the_last_log", "pattern": "The Last Log from {topic}"}
+]

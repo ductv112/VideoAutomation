@@ -71,8 +71,43 @@ class Stage:
     run: Callable[[StageContext], StageResult]
 
 
-# Empty registry in Plan 02 — Plan 03 appends script/plan/tts/render/metadata.
+# Stage registry. Empty by default; populated by `_register_stages` at
+# pipeline-entry time (Plan 03 wires script/plan/tts/render/metadata).
+# Tests that drive `STAGES` directly (test_pipeline_skip.py) keep working
+# because the registry is mutated in place via `extend` rather than rebound.
 STAGES: list[Stage] = []
+
+
+def _register_stages() -> list[Stage]:
+    """Lazy import + registration of Phase-1 stage instances.
+
+    Imported lazily so that:
+    - Plan 02 unit tests (test_pipeline_skip.py) can import this module
+      without triggering import of LLM/TTS dependencies.
+    - Tests that monkeypatch STAGES are not surprised by import-time effects.
+
+    Order is the dependency-topological order:
+        script -> plan -> tts -> render -> metadata
+    (metadata depends on script alone but is sequenced last so that all
+    script-derived artifacts are produced together.)
+    """
+    from src.stages.script import SCRIPT_STAGE
+    from src.stages.plan import PLAN_STAGE
+    from src.stages.metadata import METADATA_STAGE
+
+    stages: list[Stage] = [SCRIPT_STAGE, PLAN_STAGE]
+    try:
+        from src.stages.tts import TTS_STAGE  # noqa: F401
+        from src.stages.render import RENDER_STAGE  # noqa: F401
+
+        stages.extend([TTS_STAGE, RENDER_STAGE])
+    except ImportError:
+        # Task 1 of Plan 03 lands script/plan/metadata; tts + render arrive
+        # in Task 2. Tolerate their absence so test_stages_mock.py works
+        # before Task 2 commits.
+        pass
+    stages.append(METADATA_STAGE)
+    return stages
 
 
 # ---------- helpers ----------
@@ -182,22 +217,47 @@ def save_run_state(slug_dir: Path, state: dict) -> None:
 # ---------- dry-run printer ----------
 
 
+def _planned_calls_summary(ctx: StageContext) -> dict[str, str]:
+    """Return per-stage planned-API-call descriptions for dry-run output.
+
+    Strings include the model name so the dry-run integration test can grep
+    for `gemini-2.5-pro` / `gemini-2.5-flash` / TTS keywords (D-74 / RESEARCH
+    §4.5).
+    """
+    if ctx.quick:
+        scene_count = 5
+    else:
+        scene_count = ctx.settings.scene_min  # lower bound for the estimate
+    return {
+        "script": "1 gemini-2.5-pro call (script writer)",
+        "plan": "1 gemini-2.5-flash call (scene planner, structured JSON)",
+        "tts": (
+            f"{scene_count} TTS calls "
+            f"(google-cloud-texttospeech Neural2-J 48kHz)"
+        ),
+        "render": "0 API calls (local FFmpeg subprocess + ffprobe gate)",
+        "metadata": "1 gemini-2.5-flash call (title formula)",
+    }
+
+
 def print_dry_run_plan(ctx: StageContext) -> int:
     """Print a planned-call summary; return exit code 0.
 
-    Plan 02 has no stages registered — print a placeholder summary.
-    Plan 03 appends concrete stages and this routine prints their planned
-    API calls.
+    Plan 03 populates STAGES via `_register_stages`; this routine prints
+    one line per registered stage with its planned API call counts.
     """
     print(f"PLANNED CALLS for {ctx.topic!r} (--quick={ctx.quick})")
+    summary = _planned_calls_summary(ctx)
     if not STAGES:
-        print(
-            "  (no stages registered yet — Plan 03 wires script/plan/tts/render/metadata)"
-        )
+        # Fallback for callers that haven't populated STAGES yet (mostly
+        # Plan 02-era tests). Still print every known stage description.
+        for name, desc in summary.items():
+            print(f"  {name}: {desc}")
     else:
         for stage in STAGES:
-            print(f"  {stage.name}: planned")
-    print("QUOTA ESTIMATE: 0 calls planned (dry-run skips real API)")
+            desc = summary.get(stage.name, "planned")
+            print(f"  {stage.name}: {desc}")
+    print("QUOTA ESTIMATE: 0 calls billed (dry-run skips real API)")
     return 0
 
 
@@ -254,7 +314,12 @@ def run_pipeline(
     random.seed(seed_val)
 
     if dry_run:
-        # Build a context with a placeholder slug_dir; we never write to it.
+        # Don't mutate the module-level STAGES list in dry-run — the
+        # planned-calls printer already covers every Phase-1 stage in its
+        # `if not STAGES` fallback branch (covers ALL stage names even when
+        # the registry is empty). This keeps Plan 02 tests that depend on
+        # `STAGES = []` working, including
+        # `test_expand_force_empty_stages_only_self`.
         ctx = StageContext(
             slug_dir=Path(),  # never used in dry-run
             settings=settings,
@@ -295,7 +360,30 @@ def run_pipeline(
     # 5. Real execution
     slug_dir.mkdir(parents=True, exist_ok=True)
     from src.infra.cache import get_cache
+    from src.infra.llm_client import LLMClient
     from src.infra.logging_setup import setup_logging, teardown_logging
+
+    # Populate STAGES (skip if monkeypatched fake stages are already present —
+    # tests use `monkeypatch.setattr(p, "STAGES", [...])` which rebinds the
+    # attribute; if the list is non-empty AND the names look fake we leave it
+    # alone). Standard heuristic: register if STAGES is currently empty.
+    if not STAGES:
+        try:
+            STAGES.extend(_register_stages())
+        except Exception as e:
+            logger.warning(f"Stage registration failed: {e}")
+
+    # Try to import TTSClient (Plan 03 Task 2). Tolerate absence so Task 1's
+    # mock-mode tests for script/plan/metadata can run before tts is wired.
+    tts_client = None
+    try:
+        from src.infra.tts_client import TTSClient
+
+        tts_client = TTSClient(mock_mode=getattr(settings, "mock_mode", False))
+    except ImportError:
+        logger.debug("TTSClient not yet available (Task 2 of Plan 03)")
+
+    llm_client = LLMClient(mock_mode=getattr(settings, "mock_mode", False))
 
     sink_id = setup_logging(
         slug_dir,
@@ -311,6 +399,8 @@ def run_pipeline(
             quick=quick,
             dry_run=False,
             topic=topic,
+            llm=llm_client,
+            tts=tts_client,
         )
         run_state = load_run_state(slug_dir)
         force_set = expand_force(force) if force else set()
@@ -331,6 +421,11 @@ def run_pipeline(
             duration_sec = time.time() - t0
             if not result.success:
                 logger.error(f"Stage {stage.name} failed: {result.error}")
+                # D-04: content-scan rejection maps to exit code 4. The
+                # script stage reports this with an error string starting
+                # "CONTENT_SCAN:" (see src/stages/script.py).
+                if result.error and result.error.startswith("CONTENT_SCAN"):
+                    return 4
                 return 1
             run_state.setdefault("stages", {})[stage.name] = {
                 "status": "complete",

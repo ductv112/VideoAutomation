@@ -1,0 +1,27 @@
+{
+  "title_seed": "abandoned mining station Europa",
+  "hook_style": "cold_open",
+  "acts": [
+    {
+      "title": "Arrival",
+      "beats": [
+        {"text": "I powered up the station's main array and the silence pressed in on every panel. Forty crew, thirty-seven now unaccounted for, and only the hum of failing reactors to greet me. The ice sheet outside groaned like an old throat clearing in the dark.", "scene_hint": "exterior of mining rig under Europa twilight"},
+        {"text": "The logs ended six days ago, mid-sentence. The last entry simply read, somebody is wearing my face. I told myself it was a transcription error and locked the airlock behind me.", "scene_hint": "interior corridor with flickering emergency lights"}
+      ]
+    },
+    {
+      "title": "Descent",
+      "beats": [
+        {"text": "Down in the drill core, the ice walls were threaded with channels too smooth to be natural. The crew had been mapping a void beneath the crust. Their notes called it a pocket. The newer notes called it a watcher.", "scene_hint": "narrow ice tunnel with carved channels"},
+        {"text": "I found the first of them in the hydroponics bay. The body was untouched and the eyes were closed, but every plant in the room had grown toward the corpse as though it were a sun.", "scene_hint": "greenhouse with foliage bent toward a sleeping figure"}
+      ]
+    },
+    {
+      "title": "Voices",
+      "beats": [
+        {"text": "The intercom started speaking in my own voice an hour later. It told me which corridors to avoid, which doors to open, and which of the crew were still safe to trust. It was always one step ahead of me, and it was never wrong.", "scene_hint": "console screen with audio waveform mirroring the narrator"}
+      ]
+    }
+  ],
+  "cliffhanger": "When the second voice answered the first, neither of them was mine, and the station's lights began to count us aloud."
+}
