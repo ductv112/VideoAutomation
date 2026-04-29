@@ -14,7 +14,7 @@ Four phases take this project from empty repo to a CLI that produces a publish-r
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation + Smoke Test** — File-based stage runner, infra layer, and a 60-second video produced end-to-end via `--quick`
+- [x] **Phase 1: Foundation + Smoke Test** — File-based stage runner, infra layer, and a 60-second video produced end-to-end via `--quick` (completed 2026-04-29)
 - [ ] **Phase 2: Visual Pipeline + Audio Mix** — Real NASA→Pexels→Nano Banana sourcing chain with budget cap, BGM library, and FFmpeg sidechain ducking
 - [ ] **Phase 3: Production Render** — Ken Burns + crossfade two-pass per-scene render that survives full 25-min CPU encode and passes ffprobe gate
 - [ ] **Phase 4: Polish + Resilience** — Thumbnail, full metadata, `--validate` checklist, diversity audit, prompt iteration, three-videos-unattended proof
@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Killing the pipeline mid-stage and re-running the same command resumes from the last completed artifact (skip-if-exists) without re-billing Gemini, TTS, or Nano Banana; `--force <stage>` selectively re-runs one stage.
   4. The demonetized-words content scan rejects scripts containing gore vocabulary *before* TTS billing; rejected scripts trigger one regeneration attempt with a re-prompt.
   5. Each `--quick` run randomizes scene count, opening style, and title formula from variance config; `output/<slug>/_run.log` records which knobs fired.
-**Plans:** 1/3 plans executed
+**Plans:** 3/3 plans complete
 
 **Risks mitigated** (per research/SUMMARY.md):
 - Risk #2 (Render losing 25 min on a single crash) — file-based stages + skip-if-exists is foundational
@@ -42,8 +42,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md — Wave 1: Environment install (Python 3.12 + FFmpeg 7.1 release-full), pyproject + package skeleton, Typer CLI shell, asset acquisition (placeholder PNG + Montserrat font)
-- [ ] 01-02-PLAN.md — Wave 2: Infra primitives — slug, layered config, diskcache, tenacity retry + token bucket, JSONL quota log + preflight, demonetized-words content scan, FFmpeg subprocess wrapper + ffprobe gate, loguru per-video logging, Stage runner skeleton (skip-if-exists + --force cascade + --dry-run), all unit tests
-- [ ] 01-03-PLAN.md — Wave 3: Content pipeline — google-genai LLM client + Cloud TTS Neural2-J client (both with mock_mode), script/plan/tts/render/metadata stages, faster-whisper forced-alignment subtitles, prompt templates + title formula library, mock-mode end-to-end test, then manual API-key + smoke-test gate
+- [x] 01-02-PLAN.md — Wave 2: Infra primitives — slug, layered config, diskcache, tenacity retry + token bucket, JSONL quota log + preflight, demonetized-words content scan, FFmpeg subprocess wrapper + ffprobe gate, loguru per-video logging, Stage runner skeleton (skip-if-exists + --force cascade + --dry-run), all unit tests
+- [x] 01-03-PLAN.md — Wave 3: Content pipeline — google-genai LLM client + Cloud TTS Neural2-J client (both with mock_mode), script/plan/tts/render/metadata stages, faster-whisper forced-alignment subtitles, prompt templates + title formula library, mock-mode end-to-end test, then manual API-key + smoke-test gate
 **UI hint**: no
 
 ---
@@ -126,7 +126,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Smoke Test | 1/3 | In Progress|  |
+| 1. Foundation + Smoke Test | 3/3 | Complete   | 2026-04-29 |
 | 2. Visual Pipeline + Audio Mix | 0/TBD | Not started | - |
 | 3. Production Render | 0/TBD | Not started | - |
 | 4. Polish + Resilience | 0/TBD | Not started | - |
