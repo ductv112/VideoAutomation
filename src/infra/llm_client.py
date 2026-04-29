@@ -43,9 +43,11 @@ class LLMClient:
         *,
         mock_mode: bool = False,
         fixture_dir: Path = _DEFAULT_FIXTURE_DIR,
+        api_key: str | None = None,
     ) -> None:
         self.mock_mode = mock_mode
         self.fixture_dir = fixture_dir
+        self._api_key = api_key
         self._real: Any = None  # lazy-instantiated genai.Client
 
     # -- real client lifecycle -----------------------------------------------
@@ -53,14 +55,19 @@ class LLMClient:
     def _get_real(self) -> Any:
         """Lazily construct the underlying `google.genai.Client`.
 
-        Reads `GEMINI_API_KEY` from env (RESEARCH.md §1.1). The constructor
-        accepts `api_key=` explicitly too, but we let pydantic-settings own
-        the env layer and let google-genai pick it up the standard way.
+        Pass api_key explicitly when injected (settings.gemini_api_key from
+        pydantic-settings) — pydantic-settings reads .env into Settings but
+        doesn't push to os.environ, so google-genai can't auto-discover it.
+        Falls back to env-var auto-discovery (GOOGLE_API_KEY) when api_key
+        is None — useful for tests that monkeypatch the env directly.
         """
         if self._real is None:
             from google import genai
 
-            self._real = genai.Client()
+            if self._api_key:
+                self._real = genai.Client(api_key=self._api_key)
+            else:
+                self._real = genai.Client()
         return self._real
 
     # -- retry-wrapped real callers ------------------------------------------

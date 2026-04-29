@@ -23,7 +23,8 @@ classifiers = [
 dependencies = [
     # AI / LLM
     "google-genai>=1.73,<2",
-    "google-cloud-texttospeech>=2.36,<3",
+    # TTS (free, no API key — Microsoft Edge Neural voices)
+    "edge-tts>=6.1,<7",
     # Audio / Subtitles
     "faster-whisper>=1.0,<2",
     "srt>=3.5",

@@ -91,7 +91,7 @@ def _run(ctx: StageContext) -> StageResult:
 
     try:
         title = ctx.llm.generate_text(
-            model="gemini-2.5-flash",
+            model="gemini-flash-lite-latest",
             prompt=prompt,
             stage="metadata_basic",
             seed=int(ctx.seed),

@@ -89,7 +89,12 @@ def _run(ctx: StageContext) -> StageResult:
 
     try:
         text = ctx.llm.generate_text(
-            model="gemini-2.5-pro",
+            # 2026-04-29: gemini-2.0-flash for free-tier reliability.
+            # gemini-2.5-pro: 25 RPD limit, often returns 0 RPM in practice.
+            # gemini-2.5-flash: frequent 503 UNAVAILABLE (high demand spikes).
+            # gemini-2.0-flash: stable, generous quota, sufficient quality
+            # for v1 sci-fi storytelling. Upgrade target via config later.
+            model="gemini-flash-lite-latest",
             prompt=prompt,
             stage="script_writer",
             seed=int(ctx.seed),
@@ -99,9 +104,19 @@ def _run(ctx: StageContext) -> StageResult:
         logger.exception(f"Script LLM call failed: {e}")
         return StageResult(success=False, outputs=[], error=f"LLM_CALL: {e}")
 
-    # Parse JSON output
+    # Parse JSON output. Strip markdown code fences if Gemini Flash wrapped it
+    # (common behavior even when prompt asks for JSON-only output).
+    text_clean = text.strip()
+    if text_clean.startswith("```"):
+        # Drop opening fence (```json or just ```)
+        first_nl = text_clean.find("\n")
+        if first_nl != -1:
+            text_clean = text_clean[first_nl + 1 :]
+        # Drop closing fence
+        if text_clean.rstrip().endswith("```"):
+            text_clean = text_clean.rstrip()[:-3].rstrip()
     try:
-        script = Script.model_validate_json(text)
+        script = Script.model_validate_json(text_clean)
     except Exception as e:
         logger.error(f"Script JSON parse failed: {e}")
         return StageResult(success=False, outputs=[], error=f"PARSE: {e}")

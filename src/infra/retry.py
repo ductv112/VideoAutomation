@@ -21,13 +21,41 @@ from typing import Any, Callable
 import httpx
 from loguru import logger
 from tenacity import (
-    before_sleep_log,
     retry,
     retry_if_exception,
     stop_after_attempt,
     wait_exponential,
     wait_random,
 )
+
+
+def _before_sleep_loguru(retry_state: Any) -> None:
+    """Loguru-safe before-sleep callback.
+
+    Replaces tenacity's before_sleep_log which uses %-style formatting via
+    stdlib logging adapters and breaks on loguru when the exception message
+    contains literal `{` / `}` (e.g. JSON error bodies from google-genai).
+    """
+    fn_name = getattr(retry_state.fn, "__name__", "?") if retry_state.fn else "?"
+    sleep_for = (
+        round(retry_state.next_action.sleep, 2)
+        if retry_state.next_action
+        else 0
+    )
+    exc = (
+        retry_state.outcome.exception()
+        if retry_state.outcome and retry_state.outcome.failed
+        else None
+    )
+    # No format args — pass exception as plain string to avoid loguru's
+    # brace-interpretation of JSON error bodies.
+    logger.warning(
+        "Retry {} for {}: sleeping {}s after {}",
+        retry_state.attempt_number,
+        fn_name,
+        sleep_for,
+        repr(exc) if exc else "(no exception)",
+    )
 
 # google-genai errors. Optional import — present in venv per Plan 01-01 install.
 try:
@@ -96,7 +124,7 @@ def with_api_retry(label: str) -> Callable[[Callable[..., Any]], Callable[..., A
         # 1, 2, 4, 8, 16, ... capped at 60s + uniform 0..2s jitter
         wait=wait_exponential(multiplier=1, min=1, max=60) + wait_random(0, 2),
         stop=stop_after_attempt(5),
-        before_sleep=before_sleep_log(logger, "WARNING"),  # type: ignore[arg-type]
+        before_sleep=_before_sleep_loguru,
         reraise=True,
     )
 

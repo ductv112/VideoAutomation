@@ -12,15 +12,12 @@ from src.config import Settings
 
 def _setup_required_env(monkeypatch, tmp_path: Path) -> None:
     monkeypatch.setenv("GEMINI_API_KEY", "from-env")
-    sa = tmp_path / "sa.json"
-    sa.write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS", str(sa))
 
 
 def test_defaults_present(monkeypatch, tmp_path):
     _setup_required_env(monkeypatch, tmp_path)
     s = Settings()
-    assert s.voice == "en-US-Neural2-J"
+    assert s.voice == "en-US-AndrewNeural"
     assert s.speaking_rate == 0.93
     assert s.quota_warn_threshold == 0.80
     assert s.scene_min == 100
@@ -32,7 +29,6 @@ def test_defaults_present(monkeypatch, tmp_path):
 def test_missing_gemini_api_key_raises(monkeypatch, tmp_path):
     """Missing required key → ValidationError → CLI maps to exit 2 (D-11)."""
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
     # Disable .env loading by overriding env_file to non-existent path
     monkeypatch.chdir(tmp_path)
     with pytest.raises(ValidationError):
@@ -49,9 +45,6 @@ def test_init_overrides_env(monkeypatch, tmp_path):
 
 def test_init_overrides_env_for_required_field(monkeypatch, tmp_path):
     monkeypatch.setenv("GEMINI_API_KEY", "from-env")
-    sa = tmp_path / "sa.json"
-    sa.write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS", str(sa))
     s = Settings(gemini_api_key="from-init")
     assert s.gemini_api_key == "from-init"
 

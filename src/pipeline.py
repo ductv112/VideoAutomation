@@ -310,7 +310,9 @@ def run_pipeline(
     # but in dry-run we DO NOT touch disk — just compute for display).
     from src.slug import derive_slug
 
-    seed_val = seed if seed is not None else time.time_ns()
+    # Gemini's generation_config.seed is INT32 (max 2_147_483_647) — clamp the
+    # default time_ns() seed into that range. random.seed() accepts any int.
+    seed_val = seed if seed is not None else (time.time_ns() & 0x7FFFFFFF)
     random.seed(seed_val)
 
     if dry_run:
@@ -383,7 +385,10 @@ def run_pipeline(
     except ImportError:
         logger.debug("TTSClient not yet available (Task 2 of Plan 03)")
 
-    llm_client = LLMClient(mock_mode=getattr(settings, "mock_mode", False))
+    llm_client = LLMClient(
+        mock_mode=getattr(settings, "mock_mode", False),
+        api_key=settings.gemini_api_key,
+    )
 
     sink_id = setup_logging(
         slug_dir,

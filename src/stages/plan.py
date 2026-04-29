@@ -70,7 +70,7 @@ def _run(ctx: StageContext) -> StageResult:
 
     try:
         plan = ctx.llm.generate_structured(
-            model="gemini-2.5-flash",
+            model="gemini-flash-lite-latest",
             prompt=prompt,
             stage="scene_planner",
             schema=Plan,

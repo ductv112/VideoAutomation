@@ -39,12 +39,15 @@ class Settings(BaseSettings):
 
     # SECRETS — env-only (D-09); yaml MUST NOT carry these
     gemini_api_key: str = Field(..., alias="GEMINI_API_KEY")
-    google_application_credentials: Path = Field(..., alias="GOOGLE_APPLICATION_CREDENTIALS")
+    # NOTE 2026-04-29 pivot: dropped google_application_credentials — TTS now
+    # uses edge-tts (free, no key) instead of google-cloud-texttospeech.
     nasa_api_key: str | None = Field(None, alias="NASA_API_KEY")
     pexels_api_key: str | None = Field(None, alias="PEXELS_API_KEY")
 
     # BEHAVIOR — yaml + defaults (D-10)
-    voice: str = "en-US-Neural2-J"
+    # D-44 (post-pivot): edge-tts voice. en-US-AndrewNeural = mature male,
+    # deep narrator (DavisNeural retired by Microsoft 2026).
+    voice: str = "en-US-AndrewNeural"
     speaking_rate: float = 0.93
     quick_duration_sec: int = 60
     target_duration_sec: int = 1500

@@ -38,9 +38,6 @@ def mock_settings(tmp_output: Path, tmp_path: Path, monkeypatch):
 
     # Make sure required env vars are present so validation succeeds.
     monkeypatch.setenv("GEMINI_API_KEY", "MOCK")
-    sa = tmp_path / "fake-sa.json"
-    sa.write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS", str(sa))
 
     return Settings(
         output_dir=tmp_output,
