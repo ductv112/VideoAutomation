@@ -172,9 +172,16 @@ def test_expand_force_with_fake_stages(monkeypatch):
     assert p.expand_force("tts") == {"tts", "render"}
 
 
-def test_expand_force_empty_stages_only_self():
-    """With empty STAGES (Plan 02 default), force must validate the name."""
+def test_expand_force_empty_stages_only_self(monkeypatch):
+    """When STAGES is empty, expand_force must reject any name with ValueError.
+
+    Other tests that exercise `run_pipeline` may permanently populate the
+    module-level STAGES list (Plan 03 wires script/plan/tts/render/metadata),
+    so we explicitly empty it here to test the contract — not the residue.
+    """
     import src.pipeline as p
+
+    monkeypatch.setattr(p, "STAGES", [])
 
     # name not in STAGES → ValueError
     with pytest.raises(ValueError):

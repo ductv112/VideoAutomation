@@ -60,3 +60,11 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
+
+[tool.pytest.ini_options]
+# Register custom markers used by integration tests so pytest doesn't warn
+# (`PytestUnknownMarkWarning`). `slow` marks tests that take >5s — opt out
+# with `pytest -m "not slow"` if iterating quickly.
+markers = [
+    "slow: marks tests that take more than ~5 seconds (faster-whisper + ffmpeg encode)",
+]
